@@ -184,7 +184,7 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 .evrow .evt b{display:block;color:var(--fg);font-size:17px;line-height:1.4}
 .evrow .evt small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
 .evrow em{font-style:normal;font-weight:600;color:var(--teal);white-space:nowrap}
-.past{margin:30px 0 4px;font-size:18px;color:var(--mute)}
+.evrow.past{margin-top:26px}
 @media (max-width:560px){.evrow{flex-wrap:wrap}.evrow em{width:100%;text-align:right}}
 .evdlg .poster{display:block;width:100%;height:auto;border-radius:10px;margin-top:6px}
 .evdlg .dlg{max-width:760px;margin:0 auto}
@@ -243,12 +243,7 @@ dl.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 <li><button type="button" class="evrow" data-dlg="dlg-lamp2027"><img src="images/t/lamp2027.jpg" alt="" width="72" height="102" loading="lazy" decoding="async"><span class="evt"><b>2027 年度祈福光明灯 · 正式开放报名</b><small>Blessing Lamps Offering 2027 · 供灯日期：2027 年 2 月 5 日（农历年二十九）起</small></span><em>查看详情 &amp; 报名 ›</em></button></li>
 <!-- 新活动：复制上面整个 li，改图片、标题和 data-dlg -->
 </ul>
-<h3 class="past">活动回顾 <span class="en" style="font-size:15px;margin:0">Event Recap</span></h3>
-<ul class="ev">
-<li><b>10 月 4 日</b><span>20 周年庆 大促销送大礼<small>20th Anniversary Celebration and Sale · Ipoh Garden</small></span></li>
-<li><b>9 月 6 日</b><span>Ven. Khorchak Rinpoche Puja<small>Jalan Sultan Azlan, Ipoh</small></span></li>
-<li><b>2024 年 2 月</b><span>祈福光明灯 Perennial Blessing Light Offering<small>Nepal</small></span></li>
-</ul>
+<button type="button" class="evrow past" data-dlg="dlg-recap" style="margin-top:26px"><span class="evt"><b>活动回顾 <span class="en" style="font-size:15px;margin:0">Events Recap</span></b><small>过往活动 Past events</small></span><em>查看 View ›</em></button>
 <p class="note">最新活动请关注我们的 Facebook。Follow our Facebook page for new events.</p>
 </div></section>
 
@@ -476,6 +471,18 @@ dl.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
 <div class="btns"><button type="button" class="btn alt" id="lb-prev">‹ 上一张</button><button type="button" class="btn main" id="lb-next">下一张 ›</button></div>
 </div>
 </dialog>
+<dialog id="dlg-recap" class="evdlg" aria-labelledby="dlg-rt">
+<div class="dlg">
+<button type="button" class="x" aria-label="关闭 Close">关闭 ✕</button>
+<h2 id="dlg-rt" style="margin-bottom:2px">活动回顾</h2><p class="en">Events Recap</p>
+<ul class="ev">
+<li><b>10 月 4 日</b><span>20 周年庆 大促销送大礼<small>20th Anniversary Celebration and Sale · Ipoh Garden</small></span></li>
+<li><b>9 月 6 日</b><span>Ven. Khorchak Rinpoche Puja<small>Jalan Sultan Azlan, Ipoh</small></span></li>
+<li><b>2024 年 2 月</b><span>祈福光明灯 Perennial Blessing Light Offering<small>Nepal</small></span></li>
+</ul>
+</div>
+</dialog>
+
 <dialog id="dlg-yan" aria-labelledby="dlg-yt">
 <div class="dlg">
 <button type="button" class="x" id="close-yan" aria-label="关闭 Close">关闭 ✕</button>
