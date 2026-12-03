@@ -163,6 +163,45 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 @media (max-width:640px){.sl.a .wrap{text-align:center}.sl.a p{margin:0 auto;max-width:28ch}.sl.a .pill.br{display:inline-block;margin:22px auto 0}.hdr .pill{margin-left:auto}}
 @media (max-width:640px){.sl.a p{max-width:34ch;text-wrap:balance}}
 .album.tall .ph img{aspect-ratio:3/4}
+.cats{position:relative;overflow:visible;z-index:30}
+.cats .wrap{display:flex;flex-wrap:wrap;align-items:center}
+.cats .wrap>a,.ddb{display:inline-block;padding:11px 16px;font:inherit;font-size:14px;text-decoration:none;color:var(--mute);background:none;border:0;cursor:pointer}
+.ddb:hover,.dd.open .ddb{color:var(--fg)}
+.dd{position:static}
+.ddm{display:none;position:absolute;left:0;right:0;top:100%;background:var(--card);border:1px solid var(--line);border-top:0;box-shadow:0 12px 24px rgba(0,0,0,.25)}
+.dd.open .ddm{display:block}
+.ddm button{display:block;width:100%;text-align:left;font:inherit;font-size:15px;color:var(--fg);background:none;border:0;border-bottom:1px solid var(--line);padding:14px 20px;cursor:pointer}
+.ddm button:last-of-type{border-bottom:0}
+.ddm button:hover,.ddm button:focus-visible{background:var(--bg);color:var(--logo)}
+@media (min-width:720px){.dd{position:relative}.ddm{left:0;right:auto;min-width:280px;border-top:1px solid var(--line);border-radius:0 0 10px 10px}}
+@media (hover:hover) and (min-width:720px){.dd:hover .ddm{display:block}}
+.ev.live li{display:block;padding:0;border-top:0}
+.ev.live li+li{margin-top:12px}
+.evrow{display:flex;align-items:center;gap:16px;width:100%;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--gold);border-radius:12px;padding:12px;cursor:pointer}
+.evrow:hover{background:var(--bg);box-shadow:0 0 0 2px var(--gold)}
+.evrow img{width:72px;height:102px;object-fit:cover;border-radius:8px;flex:none}
+.evrow .evt{flex:1;min-width:0}
+.evrow .evt b{display:block;color:var(--fg);font-size:17px;line-height:1.4}
+.evrow .evt small{display:block;color:var(--mute);font-size:14px;margin-top:4px}
+.evrow em{font-style:normal;font-weight:600;color:var(--teal);white-space:nowrap}
+.past{margin:30px 0 4px;font-size:18px;color:var(--mute)}
+@media (max-width:560px){.evrow{flex-wrap:wrap}.evrow em{width:100%;text-align:right}}
+.evdlg .poster{display:block;width:100%;height:auto;border-radius:10px;margin-top:6px}
+.evdlg .dlg{max-width:760px;margin:0 auto}
+.evdlg h3{margin:26px 0 8px;font-size:19px;color:var(--logo)}
+.evdlg .slogan{margin:12px 0}
+.keybox{border:2px solid var(--gold);border-radius:10px;padding:12px 16px;margin:14px 0;background:var(--card)}
+ol.bene{padding-left:1.4em}
+dl.bank{display:grid;grid-template-columns:max-content 1fr;gap:6px 16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+dl.bank dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+@media (max-width:520px){dl.bank{grid-template-columns:1fr;gap:0}dl.bank dt{color:var(--mute);font-size:14px}dl.bank dd{margin-bottom:10px}}
+.acts{display:flex;flex-direction:column;gap:10px;margin:26px 0 8px}
+.acts .btn{text-align:center}
+.btn.wa{border-color:var(--teal);color:var(--fg)}
+.btn.wa:hover{background:var(--teal);color:#fff}
+.band.cust{padding:56px 0}
+.band.cust .wrap{justify-content:center;text-align:center}
+.band.cust p{margin:0 auto 22px;max-width:46ch;font-size:18px;color:#f0dcc6;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -172,7 +211,7 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 <label class="srch"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="搜索产品，例如：六道木、烟供、手珠" aria-label="搜索产品" autocomplete="off"></label>
 <a class="pill g" href="https://wa.me/60165023699">WhatsApp</a>
 </div></header>
-<nav class="cats" aria-label="分类"><div class="wrap" style="padding:0 12px"><a href="#collection">产品系列</a><a href="#featured">热门推荐</a><a href="#events">活动回顾</a><a href="#contact">联系我们</a></div></nav>
+<nav class="cats" aria-label="分类"><div class="wrap" style="padding:0 12px"><a href="#collection">产品系列</a><a href="#featured">热门推荐</a><div class="dd" id="dd"><button type="button" class="ddb" id="ddb" aria-haspopup="true" aria-expanded="false" aria-controls="ddm">最新活动 <span aria-hidden="true">▾</span></button><div class="ddm" id="ddm" role="menu"><button type="button" role="menuitem" data-ev="dlg-lamp2027">2027 年度祈福光明灯</button><!-- 新活动：复制上面这一行，改名字，data-ev 要对应弹窗的 id --></div></div><a href="#contact">联系我们</a></div></nav>
 <main id="top">
 <div class="car"><div class="sl a"><div class="wrap"><div><h1>Tashi Delek</h1><h2>吉祥如意藏艺阁</h2><p>Tibetan Buddhism collection shop<br>藏传佛具流通处，欢迎零售及批发</p></div><img class="rimg" src="images/t/ring.jpg" alt="" width="240" height="240"><a class="pill br" href="https://wa.me/60165023699">WhatsApp 咨询</a></div></div></div>
 
@@ -188,13 +227,17 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 <div class="row"><button type="button" class="pcard" data-dlg="dlg-liudao" data-k="六道木 108 念珠 mala"><span class="ph2"><img src="images/t/mala-poster.jpg" loading="lazy" decoding="async" alt="" width="220" height="220"></span><b>六道木 108 念珠</b><small>12mm · 10mm · 8mm，优惠特价</small><span class="pr">查看详情 · WhatsApp 询价 ›</span></button><button type="button" class="pcard" data-dlg="dlg-liudao" data-k="六道木 两款 108 念珠"><span class="ph2"><img src="images/t/mala-pair.jpg" loading="lazy" decoding="async" alt="" width="220" height="220"></span><b>六道木 108 念珠 · 两款</b><small>天然木色，六道纹路清晰</small><span class="pr">查看详情 · WhatsApp 询价 ›</span></button><button type="button" class="pcard" data-dlg="dlg-liudao" data-k="帝王血龙木 血龙木 raja kayu 108 念珠"><span class="ph2"><img src="images/t/dragonwood.jpg" loading="lazy" decoding="async" alt="" width="220" height="220"></span><b>帝王血龙木 108 念珠</b><small>Raja Kayu，预购开放中</small><span class="pr">查看详情 · WhatsApp 询价 ›</span></button><a class="pcard" href="https://wa.me/60165023699?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%A4%A9%E7%8F%A0%E6%B0%B4%E6%99%B6%E6%89%8B%E4%B8%B2" data-k="天珠 水晶 手串 手珠 dzi"><span class="ph2"><img src="images/t/ring.jpg" loading="lazy" decoding="async" alt="" width="220" height="220"></span><b>天珠水晶手串</b><small>Dzi and crystal bracelet</small><span class="pr">查看详情 · WhatsApp 询价 ›</span></a></div>
 </div></section>
 
-<section class="band"><div class="wrap">
-<div><h2>欢迎客制 · 零售批发</h2><p style="margin:0 0 18px;max-width:34ch;color:#e8d3bd">三种尺寸可选，我们坚持用祝福为您选择最合适您的。</p><a class="pill g" href="https://wa.me/60165023699">WhatsApp 咨询</a></div>
-<div class="trio"><img src="images/t/mala-poster.jpg" loading="lazy" decoding="async" alt="" width="110" height="146"><img src="images/t/dragonwood.jpg" loading="lazy" decoding="async" alt="" width="110" height="146"><img src="images/t/ring.jpg" loading="lazy" decoding="async" alt="" width="110" height="146"></div>
+<section class="band cust"><div class="wrap">
+<div><h2>欢迎客制 · 零售批发</h2><p>📿 #我们坚持用祝福为您选择最合适您的 🥰</p><a class="pill g" href="https://wa.me/60165023699">WhatsApp 咨询</a></div>
 </div></section>
 
 <section id="events"><div class="wrap">
-<h2>活动回顾</h2><p class="en">Past events</p>
+<h2>最新活动</h2><p class="en">Latest Events</p>
+<ul class="ev live">
+<li><button type="button" class="evrow" data-dlg="dlg-lamp2027"><img src="images/t/lamp2027.jpg" alt="" width="72" height="102" loading="lazy" decoding="async"><span class="evt"><b>2027 年度祈福光明灯 · 正式开放报名</b><small>Blessing Lamps Offering 2027 · 供灯日期：2027 年 2 月 5 日（农历年二十九）起</small></span><em>查看详情 &amp; 报名 ›</em></button></li>
+<!-- 新活动：复制上面整个 li，改图片、标题和 data-dlg -->
+</ul>
+<h3 class="past">往期回顾 <span class="en" style="font-size:15px;margin:0">Past events</span></h3>
 <ul class="ev">
 <li><b>10 月 4 日</b><span>20 周年庆 大促销送大礼<small>20th Anniversary Celebration and Sale · Ipoh Garden</small></span></li>
 <li><b>9 月 6 日</b><span>Ven. Khorchak Rinpoche Puja<small>Jalan Sultan Azlan, Ipoh</small></span></li>
@@ -226,7 +269,7 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 <div class="cols">
 <div><h4>Tashi Delek Collection</h4><a href="#top">吉祥如意藏艺阁</a><a href="#top">Tibetan Buddhism collection shop</a></div>
 <div><h4>产品</h4><a href="#collection">产品系列</a><a href="#featured">热门推荐</a></div>
-<div><h4>帮助</h4><a href="#events">活动回顾</a><a href="#contact">联系我们</a></div>
+<div><h4>帮助</h4><a href="#events">最新活动</a><a href="#contact">联系我们</a></div>
 <div><h4>关注</h4><a href="https://www.facebook.com/tashidelek.tashidelek">Facebook</a><a href="https://wa.me/60165023699">WhatsApp</a></div>
 </div>
 <p class="cp">© Tashi Delek Collection 吉祥如意藏艺阁 · Ipoh, Malaysia</p>
@@ -348,6 +391,75 @@ blockquote.quote p{margin:10px 0;font-size:16px}
 <blockquote class="quote"><p>欢迎选择 Tashi Delek Collection，把您的消费转换成功德，利益佛学院。</p></blockquote>
 <p class="note">价格与库存会变动，请 WhatsApp 询问。<br>Prices and stock change often. Message us for details.</p>
 <div class="btns" style="justify-content:flex-start"><a class="btn main" href="https://wa.me/60165023699?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E5%92%A8%E8%AF%A2%EF%BC%9A%E5%94%90%E5%8D%A1">WhatsApp 咨询</a></div>
+</div>
+</dialog>
+<dialog id="dlg-lamp2027" class="evdlg" aria-labelledby="dlg-lt">
+<div class="dlg">
+<button type="button" class="x" aria-label="关闭 Close">关闭 ✕</button>
+<img class="poster" src="images/lamp2027.jpg" alt="2027 年度祈福光明灯 海报" width="1100" height="1556" loading="lazy" decoding="async">
+<h2 id="dlg-lt" style="margin:14px 0 2px">2027 年度祈福光明灯 · 正式开放报名</h2>
+<p class="en">2027 Blessing Lamps Offering</p>
+<p class="slogan"><b>常年供灯祈福 · 光明长照心间</b><br><span class="en" style="font-size:16px">May the Light of Wisdom Shine Throughout the Year.</span></p>
+<div class="keybox"><b>供灯日期</b><br>开始：2027 年 2 月 5 日（农历年二十九）<br>结束：2028 年农历年三十</div>
+
+<p>一灯一愿，光明常伴；<br>一份供养，福慧增长。</p>
+<p>新的一年即将到来，2027 年度祈福光明灯现已正式开放报名，诚邀十方善信随喜参与，以一盏盏清净灯，献上对三宝的虔诚供养，也为自己、家人及所关爱的人献上一份美好的祝愿。</p>
+
+<h3>供灯的殊胜利益</h3>
+<p>在佛前虔诚供灯，象征智慧与光明，驱散无明、开启智慧。透过供灯的善行，祈愿：</p>
+<ol class="bene">
+<li><b>智慧增长：</b>开启智慧之光，消除无明与迷惑。</li>
+<li><b>福慧增长：</b>积聚善缘，广种福田。</li>
+<li><b>消除障碍：</b>祈愿生活顺遂，诸事吉祥。</li>
+<li><b>身心安宁：</b>祈愿家庭和睦，平安健康。</li>
+<li><b>前途光明：</b>祈愿学业、事业及人生道路顺利。</li>
+</ol>
+<p>愿这一盏盏灯明，不仅照亮佛前，也照亮我们内心的善念与希望，圆满我们的祈求与祝福。</p>
+
+<h3>供灯方式</h3>
+<ul>
+<li><b>每日一盏：</b>以每日供灯的方式，持续累积善缘与福德。</li>
+<li><b>随喜供养：</b>随自己的能力与发心，随缘参与，多少皆欢迎。</li>
+</ul>
+<p>无论是每日一盏，还是随喜供养，最重要的是清净、虔诚与欢喜的心。</p>
+
+<h3>供灯地点与每日诵经回向</h3>
+<p>本年度祈福光明灯将供奉于 Pal Ewam Namgyal Monastic Secondary School+2 尼泊尔佛学院（Lighting Venue: Pal Ewam Namgyal Monastic School, Pokhara），每日将由学院喇嘛们虔诚诵经，并将供灯功德回向予所有供灯善信及其指定的回向对象。</p>
+
+<h3>护持意义与学校资料</h3>
+<p>此次光明灯供养，在扣除相关供灯及必要开支后，所有余款将悉数作为尼泊尔佛学院的日常运作经费，用以支持学院的日常所需及僧众修学。大家的一份供养，不仅是佛前点亮的一盏灯，也是一份对佛法教育及僧众修学的实际护持。</p>
+<ul>
+<li><b>本计划资助的学校：</b>Pal Ewam Namgyal Monastic Secondary School+2（官网：<a href="https://namgon.org/" target="_blank" rel="noopener">namgon.org</a>）</li>
+<li><b>主办单位：</b>Sakya Maha Karuna 萨迦大悲佛学社（Sakya Mahakaruna Center）与 Tashi Delek Collection 吉祥如意藏艺阁</li>
+</ul>
+
+<h3>功德回向</h3>
+<blockquote class="quote">
+<p>愿以此供灯功德，回向十方法界一切有情众生。</p>
+<p>愿众生远离苦厄，身心安乐；愿智慧光明常伴，福德善缘增长；愿家庭和乐，事业顺遂，所愿吉祥；愿世界和平，正法久住，众生离苦得乐。</p>
+<p><b>愿大家新的一年，吉祥如意，福慧圆满。</b></p>
+</blockquote>
+
+<h3>报名与汇款资料</h3>
+<p><b>登记点灯：</b>请填写在线报名表（按下面的按钮）。</p>
+<p><b>咨询联系：</b></p>
+<ul>
+<li>DOLMA SEW：<a href="tel:+60165023699">016-5023699</a></li>
+<li>MS GOH：<a href="tel:+60125227630">012-5227630</a></li>
+<li>Tashi Delek Collection：<a href="tel:+6055471699">05-547 1699</a></li>
+</ul>
+<p><b>欢迎随喜报名赞助 All Sponsors Are Welcome</b></p>
+<dl class="bank">
+<dt>银行 Bank</dt><dd>Ambank</dd>
+<dt>账号 Account No.</dt><dd>003 201 200 9986</dd>
+<dt>账户名称 Account Name</dt><dd>PERSATUAN PENGANUT AGAMA BUDDHA SAKYA MAHA KARUNA</dd>
+</dl>
+
+<div class="acts">
+<a class="btn main" href="https://docs.google.com/forms/d/e/1FAIpQLSdelPqNt2Fcy23azuP5uclOa6rLftg3dPqBkuE6TGEktUR2fw/viewform" target="_blank" rel="noopener">填写在线报名表</a>
+<a class="btn wa" href="https://wa.me/60165023699?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E5%8F%8A%E6%8A%A5%E5%90%8D%202027%20%E5%B9%B4%E5%BA%A6%E7%A5%88%E7%A6%8F%E5%85%89%E6%98%8E%E7%81%AF%E3%80%82" target="_blank" rel="noopener">WhatsApp 咨询 DOLMA SEW</a>
+<a class="btn wa" href="https://wa.me/60125227630?text=%E4%BD%A0%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E4%BA%86%E8%A7%A3%E5%8F%8A%E6%8A%A5%E5%90%8D%202027%20%E5%B9%B4%E5%BA%A6%E7%A5%88%E7%A6%8F%E5%85%89%E6%98%8E%E7%81%AF%E3%80%82" target="_blank" rel="noopener">WhatsApp 咨询 MS GOH</a>
+</div>
 </div>
 </dialog>
 <dialog id="lb" class="lb" aria-label="照片放大">
@@ -474,6 +586,19 @@ document.querySelectorAll('[data-k]').forEach(function(e){var m=!v||e.dataset.k.
 nr.style.display=v&&!shown?'block':'none';if(v)$('#collection').scrollIntoView({behavior:'smooth'})});
 function rs(){if(q.value){q.value='';q.dispatchEvent(new Event('input'))}}
 window.addEventListener('pageshow',function(){rs();setTimeout(rs,300)});
-})();</script>
+})();(function(){
+var dd=document.getElementById('dd'),db=document.getElementById('ddb');
+if(!dd||!db)return;
+function setOpen(o){dd.classList.toggle('open',o);db.setAttribute('aria-expanded',o?'true':'false')}
+db.addEventListener('click',function(e){e.stopPropagation();setOpen(!dd.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!dd.contains(e.target))setOpen(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false)});
+document.querySelectorAll('[data-ev]').forEach(function(b){b.addEventListener('click',function(){
+var d=document.getElementById(b.dataset.ev);setOpen(false);
+var s=document.getElementById('events');if(s)s.scrollIntoView({behavior:'smooth'});
+setTimeout(function(){if(d&&d.showModal&&!d.open)d.showModal()},450)})});
+if(location.hash==='#lamp2027'){var d0=document.getElementById('dlg-lamp2027');if(d0&&d0.showModal)setTimeout(function(){d0.showModal()},300)}
+})();
+</script>
 </body>
 </html>
